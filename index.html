@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kairo</title>
+<meta name="claude:search" content="Landing page for Kairo, a 3D character in a dark hoodie with glowing X eyes and a stitched smile. He stands as the letter I in his own name and switches between Idle, Walk and Wave every four seconds. Visitors drag to turn him, pick a move, pause, see close-ups and copy a Three.js snippet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="wipe" id="wipe"></div>
+  <header>
+    <a class="brand" href="https://kam.software">kam.software</a>
+    <nav>
+      <a href="#close">Close-ups</a>
+      <a href="#code">Code</a>
+    </nav>
+  </header>
+
+  <div class="stage" id="stage">
+    <h1 aria-label="Kairo"><svg id="name" aria-hidden="true"></svg></h1>
+    <div class="floor" id="floor"></div>
+    <canvas id="view" role="img" aria-label="Kairo in 3D, a small figure in a dark hoodie with glowing X eyes and a stitched smile"></canvas>
+    <p class="load" id="load" role="status">Loading Kairo</p>
+  </div>
+
+  <div class="bar">
+    <p>A rigged 3D character with three moves. Drag to turn him around.</p>
+    <div class="moves" id="moves" role="group" aria-label="Choose a move"></div>
+    <button class="pause" id="pause" type="button">Pause</button>
+  </div>
+</section>
+
+<section class="close" id="close" aria-label="Close-ups">
+  <figure class="face">
+    <img src="img/face.webp" alt="Kairo's face: white X eyes and a stitched smile inside the hood" loading="lazy">
+    <figcaption><h2>Crossed-out eyes, stitched smile</h2>Both are separate meshes, and both glow.</figcaption>
+  </figure>
+  <figure class="hoodie">
+    <img src="img/hoodie.webp" alt="The empty hoodie with its hood, front pocket and drawstrings" loading="lazy">
+    <figcaption><h2>Heavy hoodie</h2>The drawstrings have bones of their own.</figcaption>
+  </figure>
+  <figure class="boots">
+    <img src="img/boots.webp" alt="Kairo's black boots with thick treaded soles" loading="lazy">
+    <figcaption><h2>Bigger boots than he needs</h2>Thick soles, deep tread.</figcaption>
+  </figure>
+</section>
+
+<section class="code" id="code">
+  <div>
+    <h2>Switch his moves in Three.js</h2>
+    <p>All three moves live in one GLB file. This is the core of the switching you see at the top of this page.</p>
+    <dl>
+      <div><dt>Moves</dt><dd>Idle, Walk, Wave</dd></div>
+      <div><dt>Triangles</dt><dd>39,940</dd></div>
+      <div><dt>Bones</dt><dd>46</dd></div>
+      <div><dt>File size</dt><dd>2.8 MB</dd></div>
+    </dl>
+    <a class="btn" href="https://github.com/kam-uix/3D">See the file on GitHub</a>
+  </div>
+  <div class="snippet">
+    <button id="copy" type="button">Copy</button>
+    <pre id="src" tabindex="0">const { scene: kairo, animations } =
+  await new GLTFLoader().loadAsync('kairo.glb');
+scene.add(kairo);
+
+const mixer = new THREE.AnimationMixer(kairo);
+const moves = animations.map(a =&gt; mixer.clipAction(a));
+let i = 0;
+moves[i].play();
+
+setInterval(() =&gt; {
+  const from = moves[i];
+  i = (i + 1) % moves.length;
+  moves[i].reset().play().crossFadeFrom(from, 0.4);
+}, 4000);
+
+// in your render loop
+mixer.update(delta);</pre>
+  </div>
+</section>
+
+<footer>
+  <p>Kairo is made by Kam at <a href="https://kam.software">kam.software</a></p>
+  <nav>
+    <a href="https://github.com/kam-uix">GitHub</a>
+    <a href="https://codepen.io/kam_UIX">CodePen</a>
+    <a href="https://instagram.com/kam.software">Instagram</a>
+  </nav>
+</footer>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+}}
+</script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
